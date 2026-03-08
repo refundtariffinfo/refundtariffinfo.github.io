@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectReturns – IEEPA Tariff Refund Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #e8f5e9;
+      --bg-panel: #ffffff;
+      --border: #c8e6c9;
+      --green-dark: #2e7d32;
+      --green-mid: #43a047;
+      --green-light: #a5d6a7;
+      --green-pale: #f1f8f1;
+      --text-primary: #1b2e1c;
+      --text-secondary: #4a6741;
+      --text-muted: #78909c;
+      --accent: #1b5e20;
+      --step-colors: #2e7d32, #388e3c, #43a047, #4caf50, #66bb6a, #81c784, #a5d6a7, #c8e6c9;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #b3d9f5 0%, #90c8f0 60%, #7bbde8 100%);
+      color: #0d2b45;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+    }
+
+    header .logo {
+      width: 42px;
+      height: 42px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    header .header-text {
+      text-align: center;
+    }
+
+    header .header-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #0d2b45;
+    }
+
+    header .header-text p {
+      font-size: 0.8rem;
+      color: #1e4d70;
+      margin-top: 2px;
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      grid-template-areas: "articles steps tips";
+      gap: 16px;
+      padding: 20px 16px;
+      max-width: 1400px;
+      margin: 0 auto;
+      height: calc(100vh - 82px);
+    }
+
+    /* ── Panel base ── */
+    .panel {
+      background: var(--bg-panel);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #f1f8f1, #e8f5e9);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .panel-header h2 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .panel-header .count-badge {
+      display: inline-block;
+      background: var(--green-mid);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+
+    .panel-body {
+      overflow-y: auto;
+      flex: 1;
+      padding: 12px;
+      scroll-behavior: smooth;
+    }
+
+    .panel-body::-webkit-scrollbar { width: 5px; }
+    .panel-body::-webkit-scrollbar-track { background: transparent; }
+    .panel-body::-webkit-scrollbar-thumb { background: var(--green-light); border-radius: 3px; }
+
+    /* ── Articles ── */
+    #articles-panel { grid-area: articles; }
+
+    .article-card {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      margin-bottom: 7px;
+      background: var(--green-pale);
+    }
+
+    .article-card:hover {
+      background: #dcedc8;
+      border-color: var(--green-light);
+      transform: translateX(2px);
+    }
+
+    .article-card .source-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      background: var(--green-light);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .article-card .article-title {
+      font-weight: 500;
+    }
+
+    .article-card .arrow {
+      display: inline-block;
+      margin-left: 4px;
+      opacity: 0.5;
+      font-size: 0.75rem;
+    }
+
+    /* ── Steps ── */
+    #steps-panel { grid-area: steps; }
+
+    .steps-intro {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .steps-intro strong {
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .steps-intro .ruling-tag {
+      display: inline-block;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .step-num.s1 { background: #1b5e20; }
+    .step-num.s2 { background: #2e7d32; }
+    .step-num.s3 { background: #388e3c; }
+    .step-num.s4 { background: #43a047; }
+    .step-num.s5 { background: #4caf50; }
+    .step-num.s6 { background: #66bb6a; color: #1b2e1c; }
+    .step-num.s7 { background: #81c784; color: #1b2e1c; }
+    .step-num.s8 { background: #a5d6a7; color: #1b2e1c; }
+
+    .step-content {
+      flex: 1;
+      background: var(--green-pale);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .step-content h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .step-content p:last-child { margin-bottom: 0; }
+
+    .step-content ul {
+      padding-left: 16px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-top: 5px;
+    }
+
+    .step-content ul li { margin-bottom: 2px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 5px;
+      margin-bottom: 4px;
+    }
+
+    .badge-deadline { background: #ffecb3; color: #e65100; border: 1px solid #ffe082; }
+    .badge-law      { background: #e3f2fd; color: #0d47a1; border: 1px solid #bbdefb; }
+    .badge-optional { background: #f3e5f5; color: #6a1b9a; border: 1px solid #e1bee7; }
+    .badge-court    { background: #fce4ec; color: #880e4f; border: 1px solid #f8bbd0; }
+    .badge-action   { background: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; }
+
+    .step-connector {
+      width: 2px;
+      height: 10px;
+      background: var(--green-light);
+      margin-left: 17px;
+      margin-bottom: 0;
+      border-radius: 2px;
+    }
+
+    /* ── Tips ── */
+    #tips-panel { grid-area: tips; }
+
+
+    .tip-card {
+      display: block;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      margin-bottom: 7px;
+      background: #e3f2fd;
+    }
+
+    .tip-card:hover {
+      background: #bbdefb;
+      border-color: #90caf9;
+      transform: translateX(2px);
+    }
+
+    .tip-card .source-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #0d47a1;
+      background: #90caf9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tip-card .tip-title {
+      font-weight: 500;
+    }
+
+    .tip-card .arrow {
+      display: inline-block;
+      margin-left: 4px;
+      opacity: 0.5;
+      font-size: 0.75rem;
+    }
+
+    .tips-resources-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      padding: 10px 4px 6px;
+      border-top: 1px solid var(--border);
+      margin-top: 6px;
+    }
+
+    .resource-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #90caf9;
+      background: #e3f2fd;
+      text-decoration: none;
+      font-size: 0.78rem;
+      color: #0d47a1;
+      font-weight: 500;
+      margin-bottom: 7px;
+      transition: background 0.15s, transform 0.1s;
+      word-break: break-all;
+    }
+
+    .resource-link:hover {
+      background: #bbdefb;
+      transform: translateX(2px);
+    }
+
+    .resource-link .link-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+          "articles"
+          "steps"
+          "tips";
+        height: auto;
+        padding: 12px;
+        gap: 12px;
+      }
+
+      .panel {
+        max-height: none;
+      }
+
+      #articles-panel .panel-body,
+      #tips-panel .panel-body {
+        max-height: 320px;
+      }
+
+      #steps-panel .panel-body {
+        max-height: none;
+        overflow-y: visible;
+      }
+    }
+
+    @media (max-width: 500px) {
+      header { padding: 14px 16px; }
+      header .header-text h1 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">📊</div>
+    <div class="header-text">
+      <h1>Refund Tariffs Info and Resource</h1>
+      <p>IEEPA Tariff Refund Resource &amp; Trade News</p>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- LEFT: Articles -->
+    <div class="panel" id="articles-panel">
+      <div class="panel-header">
+        <h2>Trade News <span class="count-badge" id="article-count">0</span></h2>
+      </div>
+      <div class="panel-body" id="articles-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- CENTER: Refund Steps -->
+    <div class="panel" id="steps-panel">
+      <div class="panel-header">
+        <h2>IEEPA Tariff Refund — Step-by-Step Guide</h2>
+      </div>
+      <div class="panel-body">
+
+        <div class="steps-intro">
+          <span class="ruling-tag">Supreme Court Ruling · Feb 20, 2026</span><br />
+          In <strong>Learning Resources, Inc. v. Trump</strong>, the Supreme Court held that IEEPA does not authorize the President to impose tariffs. This opens the door to refunds on an estimated <strong>$175 billion+</strong> in collected IEEPA tariff revenues. The only judicial forum for recovery is the <strong>Court of International Trade (CIT)</strong>.
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-item">
+          <div class="step-num s1">1</div>
+          <div class="step-content">
+            <h3>Determine Your Eligibility</h3>
+            <p>Confirm your goods were subject to IEEPA tariffs — including reciprocal tariffs and retaliatory tariffs imposed on imports from Canada, Mexico, and China. Both direct importers and downstream buyers (retailers, distributors) may have a path to recovery.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <!-- Step 2 -->
+        <div class="step-item">
+          <div class="step-num s2">2</div>
+          <div class="step-content">
+            <h3>Gather Your Documentation</h3>
+            <p>Collect all records related to the merchandise subject to IEEPA tariffs:</p>
+            <ul>
+              <li>Proof of tariff payment</li>
+              <li>CBP Form 7501 (entry summaries)</li>
+              <li>Liquidation notices</li>
+              <li>Bills of lading &amp; packing lists</li>
+              <li>All correspondence with CBP</li>
+            </ul>
+            <p style="margin-top:7px;"><span class="badge badge-action">Act Now</span> Gather these immediately to establish priority and support your claim.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <!-- Step 3 -->
+        <div class="step-item">
+          <div class="step-num s3">3</div>
+          <div class="step-content">
+            <h3>Check Liquidation Status</h3>
+            <p>Your next step depends on whether CBP has already <em>liquidated</em> (finalized) your tariff entry:</p>
+            <ul>
+              <li><strong>Liquidated entries →</strong> Proceed to Step 4 (File a Protest)</li>
+              <li><strong>Unliquidated / "open" entries →</strong> Proceed to Step 5 (Post-Summary Correction)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <!-- Step 4 -->
+        <div class="step-item">
+          <div class="step-num s4">4</div>
+          <div class="step-content">
+            <h3>File an Administrative Protest <span class="badge badge-law">19 U.S.C. § 1514</span></h3>
+            <p>For liquidated entries, file a formal protest with CBP within <strong>180 days</strong> of liquidation. The protest must include:</p>
+            <ul>
+              <li>A specific description of the merchandise</li>
+              <li>The nature of each objection with supporting reasons</li>
+            </ul>
+            <p style="margin-top:7px;"><span class="badge badge-deadline">⏱ 180-Day Deadline</span> Only the importer of record, consignee, or surety may file. CBP has up to 2 years to review and act.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <!-- Step 5 -->
+        <div class="step-item">
+          <div class="step-num s5">5</div>
+          <div class="step-content">
+            <h3>Submit a Post-Summary Correction <span class="badge badge-optional">Unliquidated Only</span></h3>
+            <p>For open (unliquidated) entries, submit a <strong>post-summary correction</strong> to CBP requesting removal of the IEEPA tariff charges. This is the appropriate mechanism before an entry is finalized.</p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <!-- Step 6 -->
+        <div class="step-item">
+          <div class="step-num s6">6</div>
+          <div class="step-content">
+            <h3>Request Accelerated Disposition <span class="badge badge-optional">Optional</span> <span class="badge badge-law">19 C.F.R. § 174.22</span></h3>
+            <p>After filing your protest, you may request accelerated disposition. Under this provision, CBP must act within <strong>30 days</strong>, otherwise the protest is automatically <em>deemed denied</em> — triggering your right to proceed to the CIT.</p>
+            <p><span class="badge badge-deadline">⏱ 30-Day CBP Response</span></p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <!-- Step 7 -->
+        <div class="step-item">
+          <div class="step-num s7">7</div>
+          <div class="step-content">
+            <h3>File at the Court of International Trade <span class="badge badge-court">CIT</span></h3>
+            <p>Once CBP denies your protest (or it is deemed denied), you have <strong>180 days</strong> to file an action at the CIT. Per <em>AGS Company Automotive Solutions v. United States</em> (Dec. 15, 2025), the CIT has explicit authority to order reliquidation and issue refunds where duties were unlawfully collected.</p>
+            <p><span class="badge badge-deadline">⏱ 180-Day Filing Window</span> <span class="badge badge-court">Only Forum for Recovery</span></p>
+          </div>
+        </div>
+        <div class="step-connector"></div>
+
+        <!-- Step 8 -->
+        <div class="step-item">
+          <div class="step-num s8">8</div>
+          <div class="step-content">
+            <h3>Downstream Buyers — Know Your Options</h3>
+            <p>If you are a retailer or distributor who purchased goods from an importer (and did not pay the tariff directly), your options depend on your contracts:</p>
+            <ul>
+              <li><strong>Review contracts</strong> for duty drawback, duty sharing, or price adjustment clauses</li>
+              <li>If explicit clauses exist, you may have a direct claim against the importer for reimbursement</li>
+              <li>If no clause exists, consider legal claims such as <em>unjust enrichment</em> or <em>breach of the covenant of good faith and fair dealing</em></li>
+            </ul>
+            <p style="margin-top:7px;">Note: Only the person who directly paid the tariff can claim a refund from the government.</p>
+          </div>
+        </div>
+
+      </div><!-- /panel-body -->
+    </div>
+
+    <!-- RIGHT: Tips -->
+    <div class="panel" id="tips-panel">
+      <div class="panel-header">
+        <h2>Tips &amp; Resources <span class="count-badge" id="tips-count">0</span></h2>
+      </div>
+      <div class="panel-body" id="tips-list">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+  </div><!-- /layout -->
+
+  <script>
+    async function loadArticles() {
+      try {
+        const res = await fetch('inforeturns1.json');
+        const data = await res.json();
+        const articles = data.articles;
+
+        const list = document.getElementById('articles-list');
+        const countBadge = document.getElementById('article-count');
+        countBadge.textContent = articles.length;
+
+        articles.forEach(article => {
+          list.appendChild(buildArticleCard(article, 'article-card', getSourceLabel));
+        });
+      } catch (err) {
+        document.getElementById('articles-list').innerHTML =
+          '<p style="font-size:0.8rem;color:#78909c;padding:8px;">Could not load articles. Serve this file from a local server to enable JSON loading.</p>';
+      }
+    }
+
+    async function loadTips() {
+      const list = document.getElementById('tips-list');
+      const countBadge = document.getElementById('tips-count');
+
+      try {
+        const res = await fetch('refundprocesstips.json');
+        const raw = await res.text();
+
+        // Extract JSON block
+        const jsonStart = raw.indexOf('{');
+        const jsonEnd = raw.lastIndexOf('}');
+        let articles = [];
+        if (jsonStart !== -1 && jsonEnd !== -1) {
+          const jsonStr = raw.slice(jsonStart, jsonEnd + 1);
+          const data = JSON.parse(jsonStr);
+          articles = data.articles || [];
+        }
+
+        // Extract bare URLs (lines starting with http outside the JSON block)
+        const beforeJson = raw.slice(0, jsonStart);
+        const afterJson = raw.slice(jsonEnd + 1);
+        const urlRegex = /https?:\/\/[^\s]+/g;
+        const resourceUrls = [
+          ...(beforeJson.match(urlRegex) || []),
+          ...(afterJson.match(urlRegex) || [])
+        ];
+
+        // Render article cards
+        articles.forEach(article => {
+          list.appendChild(buildArticleCard(article, 'tip-card', getTipSourceLabel));
+        });
+
+        // Render resource links section
+        if (resourceUrls.length > 0) {
+          const header = document.createElement('div');
+          header.className = 'tips-resources-header';
+          header.textContent = '📎 Key Resources';
+          list.appendChild(header);
+
+          resourceUrls.forEach(url => {
+            const a = document.createElement('a');
+            a.className = 'resource-link';
+            a.href = url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            const domain = (() => { try { return new URL(url).hostname.replace('www.', ''); } catch { return url; } })();
+            a.innerHTML = `<span class="link-icon">🔗</span><span>${domain}</span>`;
+            list.appendChild(a);
+          });
+        }
+
+        countBadge.textContent = articles.length + resourceUrls.length;
+
+      } catch (err) {
+        list.innerHTML = '<p style="font-size:0.8rem;color:#78909c;padding:8px;">Could not load tips. Serve this file from a local server to enable JSON loading.</p>';
+      }
+    }
+
+    function buildArticleCard(article, className, labelFn) {
+      const card = document.createElement('a');
+      card.className = className;
+      card.href = article.link;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.innerHTML = `
+        <div class="source-tag">${labelFn(article.link)}</div>
+        <div class="${className === 'tip-card' ? 'tip-title' : 'article-title'}">${article.title}<span class="arrow">↗</span></div>
+      `;
+      return card;
+    }
+
+    function getSourceLabel(url) {
+      if (url.includes('reuters.com')) return 'Reuters';
+      if (url.includes('bloomberg.com')) return 'Bloomberg';
+      if (url.includes('news.un.org')) return 'UN News';
+      try { return new URL(url).hostname.replace('www.', ''); } catch { return 'Source'; }
+    }
+
+    function getTipSourceLabel(url) {
+      if (url.includes('reuters.com')) return 'Reuters';
+      if (url.includes('bloomberg.com')) return 'Bloomberg';
+      if (url.includes('news.un.org')) return 'UN News';
+      if (url.includes('passportglobal.com')) return 'Passport';
+      if (url.includes('jdsupra.com')) return 'JD Supra';
+      try { return new URL(url).hostname.replace('www.', ''); } catch { return 'Source'; }
+    }
+
+    loadArticles();
+    loadTips();
+  </script>
+
+</body>
+</html>
